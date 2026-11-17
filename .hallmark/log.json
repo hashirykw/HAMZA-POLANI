@@ -3,9 +3,9 @@
   "date": "2026-11-18",
   "macrostructure": "Split Studio",
   "theme": "custom",
-  "theme_axes": "dark / high-contrast-serif / warm-gold",
-  "vibe": "gilded archive, lamp-black ink, Mughal arch, astrolabe brass",
-  "enrichment": "canvas armillary globe with Pakistan + WebGL ink-smoke aura",
+  "theme_axes": "dark / high-contrast-serif / cool-navy + champagne",
+  "vibe": "midnight library, champagne brass, Mughal arch, emerald Pakistan",
+  "enrichment": "Three.js dotted Earth + brass armillary rings + WebGL aurora/stars",
   "nav": "N5 floating pill",
   "footer": "Ft5 statement",
   "brief": "Sir Hamza Ali Polani \u00b7 classical premium redesign"
