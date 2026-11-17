@@ -1,3 +1,24 @@
 [
-  { "date": "2026-11-08", "macrostructure": "Split Studio", "theme": "custom", "theme_axes": "dark / high-contrast-serif / warm", "vibe": "warm ink, copper, scholarly, quietly premium", "enrichment": "cut-out portrait in copper arch", "nav": "N5 floating pill", "footer": "Ft5 statement", "brief": "Sir Hamza Ali Polani · Pakistan Studies tutor site" }
+ {
+  "date": "2026-11-18",
+  "macrostructure": "Split Studio",
+  "theme": "custom",
+  "theme_axes": "dark / high-contrast-serif / warm-gold",
+  "vibe": "gilded archive, lamp-black ink, Mughal arch, astrolabe brass",
+  "enrichment": "canvas armillary globe with Pakistan + WebGL ink-smoke aura",
+  "nav": "N5 floating pill",
+  "footer": "Ft5 statement",
+  "brief": "Sir Hamza Ali Polani \u00b7 classical premium redesign"
+ },
+ {
+  "date": "2026-11-08",
+  "macrostructure": "Split Studio",
+  "theme": "custom",
+  "theme_axes": "dark / high-contrast-serif / warm",
+  "vibe": "warm ink, copper, scholarly, quietly premium",
+  "enrichment": "cut-out portrait in copper arch",
+  "nav": "N5 floating pill",
+  "footer": "Ft5 statement",
+  "brief": "Sir Hamza Ali Polani \u00b7 Pakistan Studies tutor site"
+ }
 ]

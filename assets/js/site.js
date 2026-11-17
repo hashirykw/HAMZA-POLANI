@@ -297,3 +297,94 @@
   /* ---------- Year in footer ---------- */
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 })();
+
+/* =====================================================================
+   Classical layer — scroll progress, gilt cursor, magnetic buttons,
+   3D tilt with sheen, and hero parallax. Built by Nexlyr Solutions.
+   ===================================================================== */
+(() => {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Scroll progress — a gilt hairline across the top */
+  const bar = document.createElement('div');
+  bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let ticking = false;
+  const prog = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0);
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(prog); } }, { passive: true });
+  prog();
+
+  if (!fine || reduce) return;
+
+  /* Gilt ring cursor (the system cursor stays — this only follows it) */
+  const cur = document.createElement('div');
+  cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cur);
+  let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
+  addEventListener('pointermove', e => {
+    tx = e.clientX; ty = e.clientY; cur.classList.add('is-on');
+    const hot = e.target.closest && e.target.closest('a,button,[data-tilt],input,select,textarea,.sel__btn,label');
+    cur.classList.toggle('is-hot', !!hot);
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
+  const follow = () => {
+    cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+    cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+    requestAnimationFrame(follow);
+  };
+  requestAnimationFrame(follow);
+
+  /* Magnetic buttons */
+  document.querySelectorAll('.btn:not(.btn--block), .qbtn, .socials a, .nx-btn').forEach(b => {
+    b.classList.add('is-mag');
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.22, y = (e.clientY - r.top - r.height / 2) * 0.3;
+      b.style.transform = `translate(${x}px,${y}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+
+  /* 3D tilt with a travelling sheen */
+  document.querySelectorAll('.paper, .inst__card, .sheet, .qtype, .note, .card, .panel--copper, .ph').forEach(el => {
+    el.setAttribute('data-tilt', '');
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    const sh = document.createElement('i'); sh.className = 'sheen'; sh.setAttribute('aria-hidden', 'true');
+    el.appendChild(sh);
+    const max = el.matches('.panel--copper, .ph') ? 4 : 7;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.classList.add('is-tilting');
+      el.style.transform = `perspective(1000px) rotateX(${((0.5 - py) * max).toFixed(2)}deg) rotateY(${((px - 0.5) * max).toFixed(2)}deg) translateY(-4px)`;
+      el.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      el.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    });
+    el.addEventListener('pointerleave', () => { el.classList.remove('is-tilting'); el.style.transform = ''; });
+  });
+
+  /* Hero parallax — chips, seal and dial drift at different depths */
+  const stage = document.querySelector('.hero .portrait, .phero .portrait');
+  if (stage) {
+    const layers = [['.chip--a', 22], ['.chip--b', -18], ['.seal', 14], ['.dial', -8], ['img:not(.dial)', 6]]
+      .map(([s, d]) => [stage.querySelector(s), d]).filter(([el]) => el);
+    const hero = stage.closest('section');
+    let mx = 0, my = 0, ax = 0, ay = 0, on = false;
+    hero.addEventListener('pointermove', e => {
+      mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5;
+      if (!on) { on = true; requestAnimationFrame(step); }
+    });
+    hero.addEventListener('pointerleave', () => { mx = 0; my = 0; });
+    function step() {
+      ax += (mx - ax) * 0.07; ay += (my - ay) * 0.07;
+      layers.forEach(([el, d]) => { el.style.translate = `${(ax * d).toFixed(2)}px ${(ay * d).toFixed(2)}px`; });
+      if (Math.abs(mx - ax) + Math.abs(my - ay) > 0.0005) requestAnimationFrame(step); else on = false;
+    }
+  }
+})();
