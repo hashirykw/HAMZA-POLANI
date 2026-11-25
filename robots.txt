@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-
+Disallow: /api/
 Sitemap: https://hamza-polani.nexlyr.solutions/sitemap.xml
