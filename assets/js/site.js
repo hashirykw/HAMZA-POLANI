@@ -26,23 +26,53 @@ function seg(el, cb) {
 }
 const segVal = el => { const b = $('button[aria-pressed="true"]', el); return b ? b.dataset.v : ''; };
 
-/* ---------- theme ---------- */
+/* ---------- theme (day/night switch, circular reveal) ---------- */
 (() => {
-  const root = document.documentElement, btn = $('#themeBtn'), wipe = $('#wipe');
+  const root = document.documentElement, btn = $('#themeBtn');
   const cur = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
-  const sync = () => btn.setAttribute('aria-label', cur() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  const metaC = $$('meta[name="theme-color"]');
+  const sync = () => { const d = cur() === 'dark'; btn.setAttribute('aria-checked', String(d)); metaC.forEach(m => m.setAttribute('content', d ? '#0d1424' : '#f3ecdc')); };
   if (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark';
   sync();
   btn.addEventListener('click', () => {
     const next = cur() === 'dark' ? 'light' : 'dark';
     const apply = () => { root.dataset.theme = next; ls.set('hmaTheme2', next); sync(); document.dispatchEvent(new CustomEvent('hma:theme')); };
-    if (reduced || !wipe) return apply();
-    const r = btn.getBoundingClientRect();
-    wipe.style.setProperty('--x', r.left + r.width / 2 + 'px'); wipe.style.setProperty('--y', r.top + r.height / 2 + 'px');
-    wipe.style.background = next === 'dark' ? 'oklch(17% .035 265)' : 'oklch(95.5% .018 85)';
-    wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go');
-    setTimeout(() => { apply(); wipe.style.transition = 'opacity .35s'; wipe.style.opacity = '0'; setTimeout(() => { wipe.classList.remove('go'); wipe.style.cssText = ''; }, 380); }, 640);
+    btn.classList.remove('spin'); void btn.offsetWidth; btn.classList.add('spin');
+    if (reduced || !document.startViewTransition) return apply();
+    const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const t = document.startViewTransition(apply);
+    t.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
   });
+})();
+
+/* ---------- mega menu ---------- */
+const Menu = (() => {
+  const body = document.body, btn = $('#menuBtn'), menu = $('#menu'), scrim = $('#menuScrim'), more = $('#moreBtn');
+  let last = null;
+  const isOpen = () => body.classList.contains('menu-open');
+  function open() {
+    last = document.activeElement; body.classList.add('menu-open'); menu.setAttribute('aria-hidden', 'false');
+    [btn, more].forEach(b => b && b.setAttribute('aria-expanded', 'true'));
+    const here = ($('#dock a[aria-current="true"]') || {}).hash;
+    $$('.mi', menu).forEach(a => a.classList.toggle('here', a.hash === here));
+    setTimeout(() => { const f = $('.mi', menu); f && f.focus({ preventScroll: true }); }, 380);
+  }
+  function close(focus = true) {
+    if (!isOpen()) return; body.classList.remove('menu-open'); menu.setAttribute('aria-hidden', 'true');
+    [btn, more].forEach(b => b && b.setAttribute('aria-expanded', 'false'));
+    if (focus && last && last.focus) last.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', () => isOpen() ? close() : open());
+  more && more.addEventListener('click', () => isOpen() ? close() : open());
+  scrim.addEventListener('click', () => close());
+  menu.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); close(false); setTimeout(() => go(a.getAttribute('href')), 260); } });
+  addEventListener('keydown', e => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') { const f = [btn, ...$$('a,button', menu)].filter(x => x.offsetParent !== null); const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  });
+  return { close };
 })();
 
 /* ---------- top bar + dock state ---------- */
@@ -59,14 +89,10 @@ const segVal = el => { const b = $('button[aria-pressed="true"]', el); return b 
   const ids = ['home', 'courses', 'results', 'lab', 'checker', 'portal', 'vault', 'contact'];
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    let id = e.target.id; if (id === 'folio' || id === 'about') id = 'home'; if (id === 'verge') id = 'portal'; if (id === 'life' || id === 'faq') id = 'vault';
+    let id = e.target.id; if (id === 'folio' || id === 'about') id = 'home'; if (id === 'timeline') id = 'courses'; if (id === 'verge') id = 'portal'; if (id === 'life' || id === 'faq') id = 'vault';
     links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id)));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  [...ids, 'folio', 'about', 'verge', 'life', 'faq'].forEach(i => { const el = document.getElementById(i); el && io.observe(el); });
-  const more = $('#more'), mb = $('#moreBtn');
-  mb.addEventListener('click', () => { const o = !more.classList.contains('open'); more.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); });
-  more.addEventListener('click', e => { if (e.target.closest('a')) { more.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
-  document.addEventListener('click', e => { if (!e.target.closest('#more,#moreBtn')) { more.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
+  [...ids, 'folio', 'about', 'timeline', 'verge', 'life', 'faq'].forEach(i => { const el = document.getElementById(i); el && io.observe(el); });
 })();
 
 /* ---------- reveals + counters ---------- */
@@ -256,6 +282,22 @@ INIT['p-cmd'] = () => {
 };
 inited['p-time'] = true;
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { INIT['p-time'](); o.disconnect(); } }, { rootMargin: '300px' }).observe($('#lab'));
+
+/* ---------- syllabus timeline: drag, buttons, progress ---------- */
+(() => {
+  const tr = $('#eraTrack'); if (!tr) return;
+  const fill = $('#eraFill'), step = () => ($('.era', tr) || { offsetWidth: 320 }).offsetWidth + 16;
+  const upd = () => { const m = tr.scrollWidth - tr.clientWidth; fill.style.transform = `scaleX(${m > 0 ? .12 + .88 * tr.scrollLeft / m : 1})`; };
+  tr.addEventListener('scroll', upd, { passive: true }); upd();
+  $('#eraPrev').onclick = () => tr.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' });
+  $('#eraNext').onclick = () => tr.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' });
+  tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); $('#eraNext').click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); $('#eraPrev').click(); } });
+  let down = false, sx = 0, sl = 0, moved = 0;
+  tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = tr.scrollLeft; tr.classList.add('drag'); });
+  addEventListener('pointermove', e => { if (!down) return; const d = e.clientX - sx; moved = Math.abs(d); tr.scrollLeft = sl - d; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; tr.classList.remove('drag'); });
+  tr.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+})();
 
 /* ---------- past papers ---------- */
 (() => {

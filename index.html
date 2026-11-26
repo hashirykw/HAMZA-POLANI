@@ -83,7 +83,6 @@
   </defs>
 </svg>
 
-<div class="wipe" id="wipe" aria-hidden="true"></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -92,11 +91,34 @@
       <span><b>Sir Hamza Ali Polani</b><small>Pakistan Studies · Verge</small></span>
     </a>
     <div class="top-r">
-      <button class="iconbtn theme-ico" id="themeBtn" type="button" aria-label="Switch to dark theme"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
-      <a class="btn btn--sm" href="#contact">Free class <svg class="arr"><use href="#i-arr"/></svg></a>
+      <button class="tsw" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Dark theme">
+        <span class="tsw-sky" aria-hidden="true"><i class="cl c1"></i><i class="cl c2"></i><i class="sk s1"></i><i class="sk s2"></i><i class="sk s3"></i><i class="sk s4"></i></span>
+        <span class="tsw-knob" aria-hidden="true"><i class="crater k1"></i><i class="crater k2"></i></span>
+        <span class="tsw-lbl" aria-hidden="true"><b class="d">Paper</b><b class="n">Ink</b></span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-ico" aria-hidden="true"><i></i><i></i></span><span class="mb-t"><b>Menu</b><b>Close</b></span></button>
+      <a class="btn btn--sm top-cta" href="#contact">Free class <svg class="arr"><use href="#i-arr"/></svg></a>
     </div>
   </div>
 </header>
+
+<div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
+<div class="menu" id="menu" role="dialog" aria-label="Site menu" aria-hidden="true">
+  <div class="menu-in">
+    <div class="menu-head"><span class="lbl">Contents · Pakistan Studies with Sir Hamza</span><span class="hand">turn to any page</span></div>
+    <nav class="menu-grid" aria-label="Sections"><a class="mi" href="#about" style="--i:0"><span class="mi-n">01</span><svg class="mi-ic"><use href="#i-star"/></svg><span class="mi-t"><b>Meet Sir Hamza</b><small>12+ years, Cambridge-trained</small></span><svg class="mi-ar"><use href="#i-arr"/></svg></a><a class="mi" href="#folio" style="--i:1"><span class="mi-n">02</span><svg class="mi-ic"><use href="#i-book"/></svg><span class="mi-t"><b>The Folio</b><small>Hand-drawn Mughal plates</small></span><svg class="mi-ar"><use href="#i-arr"/></svg></a><a class="mi" href="#courses" style="--i:2"><span class="mi-n">03</span><svg class="mi-ic"><use href="#i-book"/></svg><span class="mi-t"><b>Courses</b><small>2059 Paper 1, Paper 2, IGCSE 0448</small></span><svg class="mi-ar"><use href="#i-arr"/></svg></a><a class="mi" href="#timeline" style="--i:3"><span class="mi-n">04</span><svg class="mi-ic"><use href="#i-paper"/></svg><span class="mi-t"><b>Syllabus map</b><small>1707 to 1999, era by era</small></span><svg class="mi-ar"><use href="#i-arr"/></svg></a><a class="mi" href="#results" style="--i:4"><span class="mi-n">05</span><svg class="mi-ic"><use href="#i-trophy"/></svg><span class="mi-t"><b>Results</b><small>22 published result sheets</small></span><svg class="mi-ar"><use href="#i-arr"/></svg></a><a class="mi" href="#lab" style="--i:5"><span class="mi-n">06</span><svg class="mi-ic"><use href="#i-lab"/></svg><span class="mi-t"><b>PST &amp; History Lab</b><small>Games, flashcards, answer builder</small></span><svg class="mi-ar"><use href="#i-arr"/></svg></a><a class="mi" href="#checker" style="--i:6"><span class="mi-n">07</span><svg class="mi-ic"><use href="#i-ai"/></svg><span class="mi-t"><b>AI Paper Checker</b><small>Marked like the examiner</small></span><svg class="mi-ar"><use href="#i-arr"/></svg></a><a class="mi" href="#portal" style="--i:7"><span class="mi-n">08</span><svg class="mi-ic"><use href="#i-portal"/></svg><span class="mi-t"><b>Student portal</b><small>Checks, tests, attendance</small></span><svg class="mi-ar"><use href="#i-arr"/></svg></a><a class="mi" href="#vault" style="--i:8"><span class="mi-n">09</span><svg class="mi-ic"><use href="#i-paper"/></svg><span class="mi-t"><b>Past papers</b><small>Every 2059 session since 2004</small></span><svg class="mi-ar"><use href="#i-arr"/></svg></a><a class="mi" href="#faq" style="--i:9"><span class="mi-n">10</span><svg class="mi-ic"><use href="#i-chat"/></svg><span class="mi-t"><b>Questions</b><small>Fees, online, free class</small></span><svg class="mi-ar"><use href="#i-arr"/></svg></a></nav>
+    <aside class="menu-feat">
+      <div class="mf-plate"><img src="assets/img/folio/badshahi.webp" alt="" width="1170" height="832" loading="lazy"></div>
+      <div class="mf-body">
+        <span class="lbl">Limited slots each session</span>
+        <b class="mf-h">Your first class is free.</b>
+        <p>Online from any city, or on campus at Verge, KMCHS.</p>
+        <div class="mf-act"><a class="btn btn--gold btn--sm" href="#contact">Book a free class <svg class="arr"><use href="#i-arr"/></svg></a><a class="btn btn--line btn--sm" href="https://wa.me/923312364114" target="_blank" rel="noopener">WhatsApp</a></div>
+        <p class="mf-tel">+92 331 2364114 · support@cambridgepsttutor.com</p>
+      </div>
+    </aside>
+  </div>
+</div>
 
 <main id="main">
 
@@ -292,6 +314,27 @@
       <div class="step"><span class="n">04</span><h4>Timed papers, marked</h4><p>Past papers under exam timing, checked against Cambridge mark schemes.</p><code>timed → marked → reviewed</code></div>
       <div class="step"><span class="n">05</span><h4>Checked the same night</h4><p>Answers go to the AI checker: level, what was missing and a model answer, before the next class.</p><code>photo → Level 3 · 6/7 → fixed</code></div>
     </div>
+  </div>
+</section>
+
+
+<!-- ================= SYLLABUS TIMELINE ================= -->
+<section class="sec ink tear-t" id="timeline" aria-labelledby="tl-h">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <p class="lbl">Syllabus map · Paper 1</p>
+        <h2 class="h2" id="tl-h" style="margin-top:14px">Three centuries, <span class="mark">seven eras.</span> One story.</h2>
+      </div>
+      <p class="lede">Sir Hamza teaches History in date order so every cause meets its consequence. Drag through the eras the way the course runs, from 1707 to 1999.</p>
+    </div>
+  </div>
+  <div class="era-track" id="eraTrack" tabindex="0" aria-label="Paper 1 eras, scroll sideways">
+    <div class="era-rail"><article class="era era--sand"><span class="era-n">01</span><span class="era-y">1707–1857</span><h3 class="h3">Mughal decline &amp; the British</h3><p>Aurangzeb dies in 1707. Shah Waliullah, Syed Ahmad Barelvi and the Faraizis try to revive Muslim society while the East India Company rises from Plassey (1757) to the War of Independence (1857).</p><div class="era-d"><i>1707</i><i>1757</i><i>1831</i><i>1857</i></div></article><article class="era era--royal"><span class="era-n">02</span><span class="era-y">1857–1906</span><h3 class="h3">Aftermath &amp; Aligarh</h3><p>Crown rule from 1858. Sir Syed Ahmad Khan answers with education: the MAO School at Aligarh (1875). The Hindi–Urdu controversy and the founding of Congress (1885).</p><div class="era-d"><i>1858</i><i>1867</i><i>1875</i><i>1885</i></div></article><article class="era era--emerald"><span class="era-n">03</span><span class="era-y">1906–1930</span><h3 class="h3">The League finds its voice</h3><p>The Muslim League in Dhaka (1906), Morley–Minto (1909), the Lucknow Pact (1916), the Khilafat Movement and the Nehru Report answered by Jinnah's Fourteen Points (1929).</p><div class="era-d"><i>1906</i><i>1909</i><i>1916</i><i>1929</i></div></article><article class="era era--saffron"><span class="era-n">04</span><span class="era-y">1930–1947</span><h3 class="h3">The road to Pakistan</h3><p>Iqbal at Allahabad (1930), the 1937 elections and Congress rule, the Lahore Resolution (1940), Cripps (1942), the Cabinet Mission (1946) and independence on 14 August 1947.</p><div class="era-d"><i>1930</i><i>1940</i><i>1946</i><i>1947</i></div></article><article class="era era--sand"><span class="era-n">05</span><span class="era-y">1947–1958</span><h3 class="h3">The first decade</h3><p>Refugees, canal waters and the princely states. The Quaid dies in 1948; the Objectives Resolution (1949), One Unit (1955) and the first constitution (1956).</p><div class="era-d"><i>1948</i><i>1949</i><i>1955</i><i>1956</i></div></article><article class="era era--royal"><span class="era-n">06</span><span class="era-y">1958–1971</span><h3 class="h3">Ayub to 1971</h3><p>Ayub Khan takes power (1958), the Indus Waters Treaty (1960), the 1962 constitution, the 1965 war and Tashkent, and the separation of East Pakistan in 1971.</p><div class="era-d"><i>1958</i><i>1960</i><i>1965</i><i>1971</i></div></article><article class="era era--emerald"><span class="era-n">07</span><span class="era-y">1971–1999</span><h3 class="h3">Bhutto, Zia &amp; the 1990s</h3><p>The Simla Agreement and the 1973 constitution, martial law in 1977, the Afghan war, the elected governments of the 1990s, the nuclear tests of 1998, and 1999.</p><div class="era-d"><i>1973</i><i>1977</i><i>1988</i><i>1998</i></div></article><article class="era era--end"><span class="lbl">Then</span><h3 class="h3">Write it like an examiner.</h3><p>Every era comes with source questions, 4, 7 and 14-mark answers and timed past papers.</p><a class="btn btn--gold btn--sm" href="#lab">Try the timeline drill <svg class="arr"><use href="#i-arr"/></svg></a></article></div>
+  </div>
+  <div class="wrap era-foot">
+    <div class="era-ctl"><button class="iconbtn" type="button" id="eraPrev" aria-label="Earlier eras"><svg><use href="#i-left"/></svg></button><button class="iconbtn" type="button" id="eraNext" aria-label="Later eras"><svg><use href="#i-right"/></svg></button><span class="era-bar"><i id="eraFill"></i></span></div>
+    <div class="p2"><span class="lbl">Paper 2 · Environment of Pakistan</span><div class="p2-chips"><span>Land &amp; relief</span><span>Climate</span><span>Water</span><span>Forests</span><span>Agriculture</span><span>Fishing</span><span>Minerals</span><span>Power</span><span>Industry</span><span>Trade</span><span>Transport</span><span>Population</span></div></div>
   </div>
 </section>
 
@@ -699,16 +742,9 @@
   <a href="#vault" class="dk-hide-m"><svg><use href="#i-paper"/></svg>Papers</a>
   <span class="dk-sep" aria-hidden="true"></span>
   <a href="#contact" class="dk-cta dk-hide-m"><svg><use href="#i-phone"/></svg>Join</a>
-  <button type="button" id="moreBtn" class="dk-more" aria-expanded="false" aria-controls="more"><svg><use href="#i-more"/></svg>More</button>
+  <button type="button" id="moreBtn" class="dk-more" aria-expanded="false" aria-controls="menu"><svg><use href="#i-more"/></svg>More</button>
 </nav>
-<div class="more" id="more">
-  <a href="#results"><svg><use href="#i-trophy"/></svg>Results</a>
-  <a href="#portal"><svg><use href="#i-portal"/></svg>Portal</a>
-  <a href="#vault"><svg><use href="#i-paper"/></svg>Papers</a>
-  <a href="#folio"><svg><use href="#i-book"/></svg>Folio</a>
-  <a href="#faq"><svg><use href="#i-chat"/></svg>FAQ</a>
-  <a href="#contact"><svg><use href="#i-phone"/></svg>Free class</a>
-</div>
+
 
 <button class="chat-fab" id="chatFab" type="button" aria-label="Ask the HMA assistant" aria-expanded="false" aria-controls="chat"><svg><use href="#i-chat"/></svg></button>
 <section class="chat" id="chat" role="dialog" aria-label="HMA Assistant">
