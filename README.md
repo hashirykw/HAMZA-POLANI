@@ -5,7 +5,11 @@ Live at **https://hamza-polani.nexlyr.solutions**. Designed and built by Nexlyr 
 
 ## What's on the page
 
-`index.html` is the whole site, one self-contained file (styles and scripts inline). Emerald-midnight and brass, with a paper (light) theme.
+`index.html` is the page; styles, scripts, fonts and images are separate files under `assets/` so it loads fast. Paper-and-ink design (from hashir.nexlyr.solutions) in Verge navy, Mughal sandstone and saffron, with a dark theme. No CDN libraries: Three.js and fonts are served from the repo.
+
+- `assets/css/site.css` · `assets/js/site.js` (all behaviour) · `assets/js/data.js` (results, reviews, PST Lab, past papers) · `assets/js/school3d.js` (3D Verge campus) · `assets/img/folio/` (hand-tinted pencil plates, drawn in code)
+- Bottom dock is the main navigation; on phones the extra links sit under More.
+- Student & parent portal: signs in with the same class codes as the AI checker (`STUDENT_CODES`). Attendance, confirmed test marks and homework are sample data until a Supabase table feeds them.
 
 - Warm-up quiz while the site loads (Pakistan Studies questions), 3D background with a globe, crescent, star and minaret shapes
 - Hero with his portrait and a rotating key date (1906, 1916, 1929, 1930, 1939, 1940, 1947, 1960)

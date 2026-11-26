@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-11-26",
+  "macrostructure": "Folio (bespoke)",
+  "theme": "custom",
+  "theme_axes": "light / display-heavy wide caps / Verge royal blue + Mughal sandstone",
+  "vibe": "paper and ink, hand-tinted Mughal folio, Verge navy",
+  "enrichment": "Three.js Verge campus model + hand-tinted pencil plates",
+  "nav": "bottom dock",
+  "footer": "Ft5 statement",
+  "brief": "Sir Hamza Ali Polani \u00b7 total redesign in Hashir's portfolio paper-and-ink style"
+ },
+ {
   "date": "2026-11-18",
   "macrostructure": "Split Studio",
   "theme": "custom",
