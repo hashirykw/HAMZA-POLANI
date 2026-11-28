@@ -5,25 +5,16 @@ Live at **https://hamza-polani.nexlyr.solutions**. Designed and built by Nexlyr 
 
 ## What's on the page
 
-`index.html` is the page; styles, scripts, fonts and images are separate files under `assets/` so it loads fast. Paper-and-ink design (from hashir.nexlyr.solutions) in Verge navy, Mughal sandstone and saffron, with a dark theme. No CDN libraries: Three.js and fonts are served from the repo.
+`index.html` is the page; styles, scripts, fonts and images are separate files under `assets/` so it loads fast. No CDN libraries: Three.js and fonts are served from the repo.
 
-- `assets/css/site.css` · `assets/js/site.js` (all behaviour) · `assets/js/data.js` (results, reviews, PST Lab, past papers) · `assets/js/school3d.js` (3D Verge campus) · `assets/img/folio/` (hand-tinted pencil plates, drawn in code)
-- Bottom dock is the main navigation; on phones the extra links sit under More.
-- Student & parent portal: signs in with the same class codes as the AI checker (`STUDENT_CODES`). Attendance, confirmed test marks and homework are sample data until a Supabase table feeds them.
+Design (Nov 2026 redesign): the HMA crest palette (warm black, globe amber/copper, cream), Bodoni Moda headings, IM Fell for map labels and buttons, Instrument Sans body. Brass-plaque buttons, a masthead nav with an index overlay, and 3D throughout.
 
-- Warm-up quiz while the site loads (Pakistan Studies questions), 3D background with a globe, crescent, star and minaret shapes
-- Hero with his portrait and a rotating key date (1906, 1916, 1929, 1930, 1939, 1940, 1947, 1960)
-- Where he teaches: Verge (Director), The Professionals, Alpha, Wahaj Hussain, DM Public School; previously The City School and Beaconhouse
-- About, figures (6,000+ A*/A, 3,500+ B, 10,000+ students, 12+ years, as published by Sir Hamza)
-- Courses: 2059 Paper 1, 2059 Paper 2, IGCSE 0448; the five-step method
-- **Results**: all 22 published result sheets, filter by year, full-size viewer
-- **Reviews**: the 10 published student reviews with the "what students mention" bars
-- **PST Lab**: which-came-first timeline drill (1707–1999), key-figure flashcards, answer builder (4/7/14 marks, with a live checklist and "mark it with the AI checker"), Paper 2 quiz, command-word guide
-- **AI Paper Checker**: how it works, a tappable marked sample (Lucknow Pact, 4 marks), practice vs test, and the checker itself (student code, photos/PDF or typed answer)
-- **Past papers**: every 2059 session since 2004 from cambridgepsttutor.com, plus his free notes
-- Life with Sir Hamza (24 photos), YouTube/Instagram/Facebook, FAQ, booking form (opens WhatsApp), app install, chatbot
+- `assets/css/site.css` · `assets/js/site.js` (all behaviour, including the atlas layers and 3D tilt) · `assets/js/data.js` (results, reviews, PST Lab, past papers) · `assets/js/scenes3d.js` (3D relief map + bronze field gun)
+- `assets/img/atlas/` relief texture, heightmap and neighbour outlines, baked from real borders (world-atlas / Natural Earth); `assets/js/pk-outline.json` is Pakistan's border for the 3D slab
+- `assets/img/battles/` schematic battle plans (Plassey 1757, Panipat 1761, Delhi 1857, Chawinda 1965) in two layers each, so the armies lift off the map in 3D, plus a full plan for the lightbox
+- `assets/img/hma-logo.webp`, `hma-mark*.webp` the HMA crest with the white background removed
 
-Old page URLs (/about, /courses, /results, /life, /resources, /contact) redirect to the matching section (`vercel.json`).
+Sections: hero with a 3D relief map of Pakistan (drag to turn, the Indus flowing), date ribbon, where he teaches, about (with the crest), the battles (3D field gun + plans), the Paper 2 atlas (rivers & dams, minerals & energy, cities & ports, peaks & passes), courses, the 1707–1999 era carousel, results and reviews, PST Lab, AI Paper Checker, student & parent portal (live lectures, protected notes, parent alerts), Verge (his college), past papers since 2004, life gallery, FAQ, booking form (opens WhatsApp), chatbot.
 
 ## Switch on the AI checker
 
@@ -42,6 +33,8 @@ Optional: `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` save every check to a `ch
 The checker marks 4-mark questions point by point and 7/14-mark and source questions by levels of response, checks every date and name, and returns the mark, what earned it, what was missing and a model answer.
 
 ## Check before going live
+
+0. Confirm the PhD (field and university) shown under Qualifications, and that the battle plans and atlas facts read the way he teaches them. The map follows the world-atlas border; add the disputed-territory treatment for Kashmir if he wants Pakistan's official map.
 
 1. Sample marked answer, key dates, flashcards, timeline and quiz facts were written for this site; Sir Hamza may want to read them once.
 2. Fees aren't listed (shared on WhatsApp, as before).

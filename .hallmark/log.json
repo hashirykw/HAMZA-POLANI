@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-11-29",
+  "macrostructure": "Campaign Atlas (bespoke)",
+  "theme": "custom",
+  "theme_axes": "dark+light alternating / high-contrast-serif (Bodoni Moda) / warm amber from the HMA crest",
+  "vibe": "HMA crest: black, globe amber, cream, battle plans",
+  "enrichment": "Three.js 3D relief map of Pakistan + 3D bronze field gun + layered battle-plan plates",
+  "nav": "masthead rail + index overlay",
+  "footer": "Ft5 statement",
+  "brief": "Sir Hamza Ali Polani \u00b7 premium 3D redesign in his HMA logo palette, battles and geography"
+ },
+ {
   "date": "2026-11-26",
   "macrostructure": "Folio (bespoke)",
   "theme": "custom",

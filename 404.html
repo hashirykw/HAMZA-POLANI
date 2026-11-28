@@ -1,16 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page not found — Sir Hamza Ali Polani</title><meta name="robots" content="noindex"><meta name="theme-color" content="#081416">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-:root{--ink:#081416;--gold:#f0c25e;--text:#f4f1e8;--dim:#a8bdb8}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Sir Hamza Ali Polani</title><meta name="robots" content="noindex"><meta name="theme-color" content="#120b07"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style>
+@font-face{font-family:"Bodoni Moda";src:url(/assets/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"IM Fell SC";src:url(/assets/fonts/im-fell-sc.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/assets/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:oklch(13.5% .012 55);--cream:oklch(96.5% .016 82);--text:oklch(94% .02 80);--dim:oklch(78% .03 70);--amber-hi:oklch(84% .12 75);--amber:oklch(73% .145 62);--copper:oklch(57% .135 50);--copper-ink:oklch(33% .08 45)}
 *{box-sizing:border-box}html,body{height:100%}
-body{margin:0;display:grid;place-items:center;padding:24px;background:radial-gradient(70vmax 50vmax at 50% 0%,#12302c,var(--ink) 60%);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center}
+body{margin:0;display:grid;place-items:center;padding:24px;background:radial-gradient(70vmax 50vmax at 50% 0%,oklch(30% .08 50),var(--ink) 60%);color:var(--text);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;text-align:center}
 .card{max-width:460px;display:grid;gap:16px;justify-items:center}
-img{width:84px;height:84px;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
-.n{font:800 5rem/1 system-ui;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
-h1{margin:0;font-size:1.9rem;letter-spacing:-.03em;line-height:1.1}p{margin:0;color:var(--dim)}
+.seal{width:132px;padding:10px;border-radius:12px;background:var(--cream);box-shadow:0 0 0 1px oklch(73% .145 62 / .6),0 0 0 6px var(--ink),0 0 0 7px oklch(73% .145 62 / .3)}
+.n{font:600 5rem/1 "Bodoni Moda",Georgia,serif;color:var(--amber)}
+h1{margin:0;font:500 2.2rem/1.1 "Bodoni Moda",Georgia,serif}
+p{margin:0;color:var(--dim)}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
-a{font-weight:700;font-size:14px;height:48px;padding:0 20px;display:inline-flex;align-items:center;text-decoration:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-a.g{background:linear-gradient(120deg,var(--gold),#ffe2a0);color:#0d1c1a}a.s{background:rgba(255,255,255,.08);color:var(--text)}
-</style></head><body><main class="card"><img src="/icon-192.png" alt=""><div class="n">404</div><h1>This page has moved on.</h1><p>Like the Mughal Empire after 1707. The site is all on one page now.</p>
-<div class="row"><a class="g" href="/">Back to home</a><a class="s" href="/#vault">Past papers</a><a class="s" href="https://wa.me/923312364114">WhatsApp</a></div></main></body></html>
+a,button{font:1.02rem/1 "IM Fell SC",Georgia,serif;letter-spacing:.06em;height:50px;padding:0 26px;display:inline-flex;align-items:center;border:0;border-radius:3px;cursor:pointer;text-decoration:none}
+.g{background:linear-gradient(180deg,var(--amber-hi),var(--amber) 46%,var(--copper));color:var(--copper-ink);box-shadow:inset 0 1px 0 oklch(97% .05 85 / .85),0 12px 24px -12px #000}
+.s{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px oklch(78% .1 65 / .4)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber-hi);outline-offset:3px}
+</style>
+</head><body><main class="card"><img class="seal" src="/assets/img/hma-logo.webp" alt="HMA · Hamza M. Ali"><div class="n">404</div><h1>This page has moved on.</h1><p>Like the Mughal Empire after 1707. Everything now lives on one page.</p><div class="row"><a class="g" href="/">Back to home</a><a class="s" href="/#vault">Past papers</a><a class="s" href="https://wa.me/923312364114">WhatsApp</a></div></main></body></html>

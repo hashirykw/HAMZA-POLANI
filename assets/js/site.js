@@ -26,26 +26,6 @@ function seg(el, cb) {
 }
 const segVal = el => { const b = $('button[aria-pressed="true"]', el); return b ? b.dataset.v : ''; };
 
-/* ---------- theme (day/night switch, circular reveal) ---------- */
-(() => {
-  const root = document.documentElement, btn = $('#themeBtn');
-  const cur = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
-  const metaC = $$('meta[name="theme-color"]');
-  const sync = () => { const d = cur() === 'dark'; btn.setAttribute('aria-checked', String(d)); metaC.forEach(m => m.setAttribute('content', d ? '#0d1424' : '#f3ecdc')); };
-  if (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark';
-  sync();
-  btn.addEventListener('click', () => {
-    const next = cur() === 'dark' ? 'light' : 'dark';
-    const apply = () => { root.dataset.theme = next; ls.set('hmaTheme2', next); sync(); document.dispatchEvent(new CustomEvent('hma:theme')); };
-    btn.classList.remove('spin'); void btn.offsetWidth; btn.classList.add('spin');
-    if (reduced || !document.startViewTransition) return apply();
-    const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const t = document.startViewTransition(apply);
-    t.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
-  });
-})();
-
 /* ---------- mega menu ---------- */
 const Menu = (() => {
   const body = document.body, btn = $('#menuBtn'), menu = $('#menu'), scrim = $('#menuScrim'), more = $('#moreBtn');
@@ -54,7 +34,7 @@ const Menu = (() => {
   function open() {
     last = document.activeElement; body.classList.add('menu-open'); menu.setAttribute('aria-hidden', 'false');
     [btn, more].forEach(b => b && b.setAttribute('aria-expanded', 'true'));
-    const here = ($('#dock a[aria-current="true"]') || {}).hash;
+    const here = ($('.top-nav a[aria-current="true"]') || {}).hash;
     $$('.mi', menu).forEach(a => a.classList.toggle('here', a.hash === here));
     setTimeout(() => { const f = $('.mi', menu); f && f.focus({ preventScroll: true }); }, 380);
   }
@@ -75,24 +55,41 @@ const Menu = (() => {
   return { close };
 })();
 
-/* ---------- top bar + dock state ---------- */
+/* ---------- top bar, section tracking, mobile CTA ---------- */
 (() => {
-  const top = $('#top'); let lastY = scrollY;
+  const top = $('#top'), mcta = $('#mCta'), hero = $('#home'); let lastY = scrollY;
   addEventListener('scroll', () => {
     const y = scrollY;
     top.classList.toggle('solid', y > 30);
-    top.classList.toggle('hide', y > 400 && y > lastY + 4);
+    top.classList.toggle('hide', y > 500 && y > lastY + 4 && !document.body.classList.contains('menu-open'));
     if (y < lastY - 4) top.classList.remove('hide');
     lastY = y;
   }, { passive: true });
-  const links = $$('#dock a[href^="#"]');
-  const ids = ['home', 'courses', 'results', 'lab', 'checker', 'portal', 'vault', 'contact'];
+  const nearForm = new Set();
+  const mio = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? nearForm.add(e.target) : nearForm.delete(e.target); const heroOut = !nearForm.has(hero); mcta && mcta.classList.toggle('show', heroOut && !nearForm.has($('#contact'))); }), { threshold: 0 });
+  [hero, $('#contact')].forEach(el => el && mio.observe(el));
+  const links = $$('.top-nav a[href^="#"]');
+  const map = { about: 'courses', timeline: 'courses', verge: 'portal', life: 'vault', faq: 'vault' };
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    let id = e.target.id; if (id === 'folio' || id === 'about') id = 'home'; if (id === 'timeline') id = 'courses'; if (id === 'verge') id = 'portal'; if (id === 'life' || id === 'faq') id = 'vault';
+    const id = map[e.target.id] || e.target.id;
     links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id)));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  [...ids, 'folio', 'about', 'timeline', 'verge', 'life', 'faq'].forEach(i => { const el = document.getElementById(i); el && io.observe(el); });
+  $$('main > section[id]').forEach(el => io.observe(el));
+})();
+
+/* ---------- 3D tilt (fine pointers only) ---------- */
+(() => {
+  if (reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  $$('[data-tilt]').forEach(el => {
+    const max = el.classList.contains('plate-map') ? 9 : 6;
+    let raf = 0;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { el.classList.add('tilting'); el.style.setProperty('--ry', (x * max * 2).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-y * max * 2).toFixed(2) + 'deg'); });
+    });
+    el.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); el.classList.remove('tilting'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+  });
 })();
 
 /* ---------- reveals + counters ---------- */
@@ -136,11 +133,68 @@ const Lbx = (() => {
   return { open };
 })();
 
-/* ---------- folio ---------- */
+/* ---------- battle plates → full plan in the lightbox ---------- */
 (() => {
-  const plates = $$('#folio-grid .plate');
-  const list = plates.map(p => { const im = $('img', p); return { src: im.getAttribute('src'), alt: $('figcaption b', p).textContent }; });
-  plates.forEach((p, k) => p.addEventListener('click', () => Lbx.open(list, k)));
+  const plates = $$('#plates .plate');
+  const list = plates.map(p => ({ src: `assets/img/battles/${['plassey', 'panipat', 'delhi', 'chawinda'][+p.dataset.k]}-full.webp`, alt: `${$('.h3', p).textContent}, ${$('.yr', p).textContent} · schematic plan` }));
+  plates.forEach((p, k) => $('.plate-map', p).addEventListener('click', () => Lbx.open(list, k)));
+})();
+
+/* ---------- atlas (Paper 2 layers) ---------- */
+(() => {
+  const map = $('#atlasMap'); if (!map) return;
+  const L0 = 60.7, L1 = 77.95, B0 = 23.55, B1 = 37.15;
+  const X = lo => ((lo - L0) / (L1 - L0) * 100).toFixed(2) + '%', Y = la => ((B1 - la) / (B1 - B0) * 100).toFixed(2) + '%';
+  const LAYERS = {
+    water: ['Rivers & dams', 'The Indus and its tributaries carry the water for most of Pakistan’s farming. The 1960 Indus Waters Treaty gave Pakistan the western rivers and led to the big storage dams.', [
+      ['Tarbela Dam', 34.09, 72.69, 'Indus', 'On the Indus in Khyber Pakhtunkhwa: the largest earth-filled dam in the world, completed in 1976 under the Indus Basin works.'],
+      ['Mangla Dam', 33.14, 73.64, 'Jhelum', 'On the Jhelum in Azad Kashmir, completed in 1967: storage for irrigation and hydro-electric power.'],
+      ['Warsak Dam', 34.16, 71.36, 'Kabul River', 'On the Kabul River near Peshawar, completed in 1960: hydro-electricity and irrigation for the Peshawar valley.'],
+      ['Sukkur Barrage', 27.68, 68.85, 'Indus', 'Opened in 1932: one of the largest irrigation systems in the world, feeding canals across Sindh.'],
+      ['Panjnad', 29.35, 71.0, 'confluence', 'Where the Jhelum, Chenab, Ravi and Sutlej, already joined, meet before flowing into the Indus.'],
+    ]],
+    min: ['Minerals & energy', 'Paper 2 asks where resources are found, how they are used and what holds their development back.', [
+      ['Sui gas field', 28.64, 69.18, 'natural gas', 'Discovered in 1952 in Balochistan; Sui gas became the household name for piped natural gas across Pakistan.'],
+      ['Thar coalfield', 24.75, 70.4, 'lignite', 'One of the world’s largest lignite reserves, in the Thar desert of Sindh, now mined for power stations.'],
+      ['Khewra Salt Mine', 32.65, 73.01, 'rock salt', 'In the Salt Range: one of the oldest and largest salt mines in the world.'],
+      ['Saindak', 29.27, 61.58, 'copper, gold', 'Copper and gold mining in the Chagai district of Balochistan.'],
+      ['Reko Diq', 29.11, 62.07, 'copper, gold', 'Among the largest undeveloped copper and gold deposits in the world, also in Chagai.'],
+    ]],
+    city: ['Cities & ports', 'Where people live and how goods move: population, industry, trade and transport questions all come back to these places.', [
+      ['Karachi', 24.86, 67.01, 'main port', 'Pakistan’s largest city and main seaport, and the first capital after 1947.'],
+      ['Gwadar', 25.13, 62.32, 'deep-sea port', 'A deep-sea port on the Makran coast, central to the China–Pakistan Economic Corridor.'],
+      ['Lahore', 31.55, 74.34, 'Punjab', 'Capital of Punjab, where the Lahore Resolution was passed on 23 March 1940.'],
+      ['Islamabad', 33.68, 73.05, 'capital', 'The planned capital, built in the 1960s below the Margalla Hills.'],
+      ['Faisalabad', 31.42, 73.08, 'textiles', 'The centre of Pakistan’s textile industry.'],
+      ['Quetta', 30.18, 67.0, 'Balochistan', 'Capital of Balochistan, near the Bolan Pass.'],
+    ]],
+    peak: ['Peaks & passes', 'The northern mountains hold the highest peaks and glaciers; the passes in the west have carried trade and armies for centuries.', [
+      ['K2', 35.88, 76.51, '8,611 m', 'The second-highest mountain in the world, in the Karakoram on the border with China.'],
+      ['Nanga Parbat', 35.24, 74.59, '8,126 m', 'The western anchor of the Himalayas, above the Indus gorge.'],
+      ['Tirich Mir', 36.25, 71.84, '7,708 m', 'The highest peak of the Hindu Kush, in Chitral.'],
+      ['Khunjerab Pass', 36.85, 75.43, '4,693 m', 'The border crossing to China on the Karakoram Highway.'],
+      ['Khyber Pass', 34.08, 71.1, 'to Afghanistan', 'The historic route between Peshawar and Afghanistan.'],
+      ['Bolan Pass', 29.75, 67.55, 'to Quetta', 'The route from the Indus plain up to Quetta and the Balochistan plateau.'],
+    ]],
+  };
+  const dots = $('#atlasDots'), K = $('#acK'), T = $('#acT'), Dd = $('#acD'), list = $('#acList');
+  let layer = 'water';
+  function pick(i) {
+    const [name, , , tag, text] = LAYERS[layer][2][i];
+    T.textContent = name; Dd.textContent = text;
+    $$('.dot', dots).forEach((d, k) => d.setAttribute('aria-pressed', String(k === i)));
+    $$('button', list).forEach((d, k) => d.setAttribute('aria-pressed', String(k === i)));
+  }
+  function draw() {
+    const [title, intro, items] = LAYERS[layer];
+    K.textContent = title; T.textContent = 'Choose a marker'; Dd.textContent = intro;
+    dots.innerHTML = items.map(([n, la, lo, tag], i) => `<button class="dot" type="button" style="--x:${X(lo)};--y:${Y(la)};--i:${i}" aria-pressed="false" aria-label="${esc(n)}, ${esc(tag)}"><span>${esc(n)}</span></button>`).join('');
+    list.innerHTML = items.map(([n, , , tag]) => `<li><button type="button" aria-pressed="false">${esc(n)}<small>${esc(tag)}</small></button></li>`).join('');
+  }
+  dots.addEventListener('click', e => { const b = e.target.closest('.dot'); if (b) pick($$('.dot', dots).indexOf(b)); });
+  list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick($$('button', list).indexOf(b)); });
+  seg($('#atlasLayer'), v => { layer = v; draw(); });
+  draw();
 })();
 
 /* ---------- results ---------- */
@@ -288,7 +342,9 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting) { INIT['p-time']();
   const tr = $('#eraTrack'); if (!tr) return;
   const fill = $('#eraFill'), step = () => ($('.era', tr) || { offsetWidth: 320 }).offsetWidth + 16;
   const upd = () => { const m = tr.scrollWidth - tr.clientWidth; fill.style.transform = `scaleX(${m > 0 ? .12 + .88 * tr.scrollLeft / m : 1})`; };
-  tr.addEventListener('scroll', upd, { passive: true }); upd();
+  const eras = $$('.era', tr);
+  const flow = () => { if (reduced) return; const c = innerWidth / 2; eras.forEach(el => { const r = el.getBoundingClientRect(); const d = clamp((r.left + r.width / 2 - c) / (innerWidth * .6), -1, 1); el.style.transform = `rotateY(${(-d * 26).toFixed(2)}deg) translateZ(${(-Math.abs(d) * 90).toFixed(1)}px)`; el.style.opacity = (1 - Math.abs(d) * .35).toFixed(3); }); };
+  tr.addEventListener('scroll', () => { upd(); flow(); }, { passive: true }); upd(); flow(); addEventListener('resize', flow);
   $('#eraPrev').onclick = () => tr.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' });
   $('#eraNext').onclick = () => tr.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' });
   tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); $('#eraNext').click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); $('#eraPrev').click(); } });
@@ -433,7 +489,7 @@ const Checker = (() => {
       ${(r.marks || []).length ? `<div class="mrows">${r.marks.map(m => `<div class="mrow"><em class="${m.awarded ? '' : 'no'}">${esc(m.code || (m.awarded ? '✓' : '✗'))}</em><div><b>${esc(m.for || '')}</b><span>${esc(m.comment || '')}</span></div></div>`).join('')}</div>` : ''}
       ${(r.working || []).length ? `<details class="model"${score < max ? ' open' : ''}><summary>Model answer</summary>${r.working.map(w => `<p>${esc(w)}</p>`).join('')}</details>` : ''}
       ${r.next_step ? `<p class="next"><b>Next step</b>${esc(r.next_step)}</p>` : ''}
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn--gold btn--sm" type="button" data-again>Check another</button><a class="btn btn--line btn--sm" target="_blank" rel="noopener" href="${waLink(`Assalam o Alaikum Sir, a question about my AI check (${meta.label}): ${score}/${max}.`)}">Ask Sir Hamza</a></div>`;
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn--sm" type="button" data-again>Check another</button><a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="${waLink(`Assalam o Alaikum Sir, a question about my AI check (${meta.label}): ${score}/${max}.`)}">Ask Sir Hamza</a></div>`;
     requestAnimationFrame(() => requestAnimationFrame(() => { const g = $('.ring', box); g && g.style.setProperty('--p', score / max); }));
   }
   box.addEventListener('click', e => { if (e.target.closest('[data-again]')) { box.hidden = true; F.a.value = ''; PAGES.length = 0; drawPages(); go('#ckWork'); } });
@@ -533,9 +589,11 @@ const Checker = (() => {
     checker: () => ({ text: 'The <b>AI paper checker</b> marks your answer against the Cambridge levels: what earned marks, what was missing, and a model answer. It\'s for registered students, using the class code.', acts: [{ t: 'Open the checker', href: '#checker' }] }),
     portal: () => ({ text: 'The <b>portal</b> shows students their checks, tests and homework, and shows parents attendance and progress. Sign in with your class code.', acts: [{ t: 'Open the portal', href: '#portal' }] }),
     lab: () => ({ text: 'The <b>PST Lab</b> has a timeline drill, key-figure flashcards, an answer builder, a Paper 2 quiz and a command-word guide.', acts: [{ t: 'Timeline drill', do: 'tab:time' }, { t: 'Answer builder', do: 'tab:ab' }, { t: 'Flashcards', do: 'tab:figs' }] }),
-    about: () => ({ text: 'Sir Hamza Ali Polani (HMA) has taught Pakistan Studies for <b>12+ years</b>, trained face-to-face with Cambridge examiners, and is <b>Director of Verge Schooling System</b>. He holds a B.Com and is a Certified Chartered Accountant.', acts: [{ t: 'About Sir Hamza', href: '#about' }] }),
+    about: () => ({ text: 'Sir Hamza Ali Polani (HMA) has taught Pakistan Studies for <b>12+ years</b>, trained face-to-face with Cambridge examiners, and is <b>Director of Verge Schooling System</b>. He teaches both History and Geography (Paper 2), holds a PhD and a B.Com, and is a Certified Chartered Accountant.', acts: [{ t: 'About Sir Hamza', href: '#about' }] }),
     youtube: () => ({ text: 'Find Sir Hamza on YouTube <b>@hamzaalipolani</b> and Instagram <b>@hamzapolani28</b>.', acts: [{ t: 'YouTube', href: 'https://www.youtube.com/@hamzaalipolani' }, { t: 'Instagram', href: 'https://www.instagram.com/hamzapolani28/' }] }),
     contact: () => ({ text: 'Call or WhatsApp <b>+92 331 2364114</b>, or email <b>support@cambridgepsttutor.com</b>. Replies usually come within 24 hours.', acts: [{ t: 'WhatsApp', href: waLink() }, { t: 'Contact form', href: '#contact' }] }),
+    battles: () => ({ text: 'The <b>battle plans</b> cover Plassey (1757), Panipat (1761), Delhi (1857) and Chawinda (1965): who stood where, what went wrong, and the consequence examiners want explained.', acts: [{ t: 'See the battles', href: '#battles' }] }),
+    atlas: () => ({ text: 'The <b>Paper 2 atlas</b> shows rivers and dams, minerals and energy, cities and ports, and peaks and passes on one relief map.', acts: [{ t: 'Open the atlas', href: '#atlas' }] }),
     thanks: () => ({ text: 'You\'re welcome. Good luck with your prep! Anything else?' }),
     fallback: () => ({ text: 'I\'m not sure about that one. I can help with classes, fees, results, past papers, the portal, the AI checker or the PST Lab. For anything else, Sir Hamza answers on WhatsApp.', acts: [{ t: 'Ask on WhatsApp', href: waLink() }] }),
   };
@@ -544,7 +602,7 @@ const Checker = (() => {
     [/\b(ai|checker|check my|mark my|marking|checking)\b/i, 'checker'], [/\b(timings?|time|schedule|batch)\b/i, 'timing'],
     [/\b(free class|trial|join|admission|enrol|enroll|register|book|seat)\b/i, 'join'], [/\b(online|campus|on-campus|physical|city|abroad)\b/i, 'mode'],
     [/\b(results?|grades?|a\*|sheet)\b/i, 'results'], [/\b(past ?papers?|papers?|mark ?schemes?|ms|qp|inserts?|archive)\b/i, 'papers'],
-    [/\b(lab|quiz|flashcards?|timeline|drill|builder|command)\b/i, 'lab'], [/\b(course|courses|syllabus|paper 1|paper 2|2059|0448|igcse|o ?level|history|geography)\b/i, 'courses'],
+    [/\b(lab|quiz|flashcards?|timeline|drill|builder|command)\b/i, 'lab'], [/\b(battles?|plassey|panipat|1857|1965|war|chawinda)\b/i, 'battles'], [/\b(map|atlas|rivers?|dams?|minerals?|mountains?|geography)\b/i, 'atlas'], [/\b(course|courses|syllabus|paper 1|paper 2|2059|0448|igcse|o ?level|history|geography)\b/i, 'courses'],
     [/\b(who|about|experience|qualification|degree|hamza|hma|teacher|verge)\b/i, 'about'], [/\b(youtube|video|videos|channel|instagram|facebook)\b/i, 'youtube'],
     [/\b(where|location|address|karachi|kmchs|contact|phone|number|whatsapp|call|email)\b/i, 'contact'], [/\b(thanks|thank you|thx|shukriya|jazak)\b/i, 'thanks'],
     [/^(hi|hello|hey|salam|assalam|aoa|asalam)\b/i, 'hello'],

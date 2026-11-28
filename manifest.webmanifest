@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#f3ecdc",
-  "theme_color": "#f3ecdc",
+  "background_color": "#120b07",
+  "theme_color": "#120b07",
   "lang": "en",
   "categories": [
     "education"
