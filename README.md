@@ -5,13 +5,13 @@ Live at **https://hamza-polani.nexlyr.solutions**. Designed and built by Nexlyr 
 
 ## What's on the page
 
-`index.html` is the page; styles, scripts, fonts and images are separate files under `assets/` so it loads fast. No CDN libraries: Three.js and fonts are served from the repo.
+Seven pages: `index.html` (home), `timeline.html` (every event 1707–1999), `lab.html` (PST Lab), `geography.html` (Geography Lab), `checker.html` (AI paper checker), `portal.html` (student & parent sign-in) and `papers.html` (past papers). Vercel serves them at clean URLs (`/timeline`, `/lab`…). Styles, scripts, fonts and images are separate files under `assets/` so it loads fast. No CDN libraries: Three.js, Lenis smooth scroll and the fonts are served from the repo.
 
-Design (Nov 2026 redesign): the HMA crest palette (warm black, globe amber/copper, cream), Bodoni Moda headings, IM Fell for map labels and buttons, Instrument Sans body. Brass-plaque buttons, a masthead nav with an index overlay, and 3D throughout.
+Design (29 Nov 2026): gallery white with a rich chocolate brown, faint ruled grid, and a second Ink theme (espresso black, latte accents) on the switch in the nav. Bodoni Moda headings, Instrument Sans body and tracked caps labels, IM Fell italic for captions. Pill buttons whose fill grows from the cursor, with an arrow disc. The 3D canvases bleed past their boxes so the models never get cut at an edge.
 
-- `assets/css/site.css` · `assets/js/site.js` (all behaviour, including the atlas layers and 3D tilt) · `assets/js/data.js` (results, reviews, PST Lab, past papers) · `assets/js/scenes3d.js` (3D relief map + bronze field gun)
-- `assets/img/atlas/` relief texture, heightmap and neighbour outlines, baked from real borders (world-atlas / Natural Earth); `assets/js/pk-outline.json` is Pakistan's border for the 3D slab
-- `assets/img/battles/` schematic battle plans (Plassey 1757, Panipat 1761, Delhi 1857, Chawinda 1965) in two layers each, so the armies lift off the map in 3D, plus a full plan for the lightbox
+- `assets/css/site.css` · `assets/js/site.js` (all behaviour, including the atlas layers and 3D tilt) · `assets/js/data-more.js` (eras, timeline events, Paper 2 topics, quiz, map drill) · `assets/js/lenis.min.js` · `assets/js/data.js` (results, reviews, PST Lab, past papers) · `assets/js/scenes3d.js` (3D relief map + bronze field gun)
+- `assets/img/relief/` relief texture, heightmap and neighbour outlines, baked from real borders (world-atlas / Natural Earth); `assets/js/pk-outline.json` is Pakistan's border for the 3D slab
+- `assets/img/plates/` schematic battle plans (Plassey 1757, Panipat 1761, Delhi 1857, Chawinda 1965) in two layers each, so the armies lift off the map in 3D, plus a full plan for the lightbox
 - `assets/img/hma-logo.webp`, `hma-mark*.webp` the HMA crest with the white background removed
 
 Sections: hero with a 3D relief map of Pakistan (drag to turn, the Indus flowing), date ribbon, where he teaches, about (with the crest), the battles (3D field gun + plans), the Paper 2 atlas (rivers & dams, minerals & energy, cities & ports, peaks & passes), courses, the 1707–1999 era carousel, results and reviews, PST Lab, AI Paper Checker, student & parent portal (live lectures, protected notes, parent alerts), Verge (his college), past papers since 2004, life gallery, FAQ, booking form (opens WhatsApp), chatbot.

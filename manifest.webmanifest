@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Sir Hamza Ali Polani — Pakistan Studies",
   "short_name": "Sir Hamza PST",
-  "description": "O Level 2059 & IGCSE 0448 Pakistan Studies with Sir Hamza Ali Polani: past papers, the PST Lab and the AI paper checker.",
+  "description": "O Level 2059 & IGCSE 0448 Pakistan Studies with Sir Hamza Ali Polani: the 1707–1999 timeline, PST Lab, Geography Lab, AI paper checker, portal and past papers.",
   "start_url": "./?source=app",
   "scope": "./",
   "display": "standalone",
@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#120b07",
-  "theme_color": "#120b07",
+  "background_color": "#fcfbf9",
+  "theme_color": "#fcfbf9",
   "lang": "en",
   "categories": [
     "education"
@@ -41,7 +41,7 @@
     {
       "name": "AI Paper Checker",
       "short_name": "Checker",
-      "url": "./#checker",
+      "url": "./checker",
       "icons": [
         {
           "src": "icon-192.png",
@@ -52,7 +52,7 @@
     {
       "name": "Past Papers",
       "short_name": "Papers",
-      "url": "./#vault",
+      "url": "./papers",
       "icons": [
         {
           "src": "icon-192.png",
@@ -63,7 +63,7 @@
     {
       "name": "PST Lab",
       "short_name": "Lab",
-      "url": "./#lab",
+      "url": "./lab",
       "icons": [
         {
           "src": "icon-192.png",

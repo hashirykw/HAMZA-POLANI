@@ -24,12 +24,37 @@
     },
     {
       "source": "/resources",
-      "destination": "/#vault",
+      "destination": "/papers",
       "permanent": true
     },
     {
       "source": "/contact",
       "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/past-papers",
+      "destination": "/papers",
+      "permanent": true
+    },
+    {
+      "source": "/lab-pst",
+      "destination": "/lab",
+      "permanent": true
+    },
+    {
+      "source": "/ai-checker",
+      "destination": "/checker",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "destination": "/portal",
+      "permanent": true
+    },
+    {
+      "source": "/history",
+      "destination": "/timeline",
       "permanent": true
     }
   ],
