@@ -64,6 +64,16 @@ document.addEventListener('pointerout', e => {
   b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }, { passive: true });
 
+/* ---------- image tiles: light follows the cursor, artwork drifts against it ---------- */
+$$('.bt').forEach(t => {
+  t.addEventListener('pointermove', e => {
+    const r = t.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    t.style.setProperty('--mx', x + 'px'); t.style.setProperty('--my', y + 'px');
+    if (!reduced) { t.style.setProperty('--px', (x / r.width - .5).toFixed(3)); t.style.setProperty('--py', (y / r.height - .5).toFixed(3)); }
+  }, { passive: true });
+  t.addEventListener('pointerleave', () => { t.style.setProperty('--px', 0); t.style.setProperty('--py', 0); });
+});
+
 /* ---------- theme: paper / ink ---------- */
 (() => {
   const root = document.documentElement, btn = $('#themeBtn'); if (!btn) return;
@@ -276,7 +286,7 @@ const pctX = lo => (lo - GEO.L0) / (GEO.L1 - GEO.L0) * 100, pctY = la => (GEO.B1
     html += `<section class="tl-era" id="era-${k + 1}" data-era="${k}"><header class="tl-era-h" data-rv><span class="tl-era-n">${ROMAN[k]}</span><div><p class="tl-era-y">${yrs} · ${evs.length} events</p><h2 class="h2">${esc(title)}</h2><p class="lede">${esc(text)}</p></div></header><ol class="tl-list">`;
     evs.forEach(([y, t, n, , kind], j) => {
       const yr = Math.floor(y), pl = PLATES[yr] && y === yr ? PLATES[yr] : '';
-      html += `<li class="tl-ev k-${kind}${j % 2 ? ' r' : ''}" data-kind="${kind}" data-rv><span class="tl-y">${yr}</span><div class="tl-card" data-tilt="3"><span class="tl-k">${KIND[kind]}</span><h3 class="h3">${esc(t)}</h3><p>${esc(n)}</p>${pl ? `<button class="tl-plate" type="button" data-src="assets/img/plates/${pl}-full.webp" data-alt="${esc(t)}, ${yr} · schematic plan"><img src="assets/img/plates/${pl}-full.webp" alt="" width="1600" height="1100" loading="lazy"><span>Open the battle plan</span></button>` : ''}</div></li>`;
+      html += `<li class="tl-ev k-${kind}${j % 2 ? ' r' : ''}" data-kind="${kind}" data-rv><span class="tl-y">${yr}</span><div class="tl-card"><span class="tl-k">${KIND[kind]}</span><h3 class="h3">${esc(t)}</h3><p>${esc(n)}</p>${pl ? `<button class="tl-plate" type="button" data-src="assets/img/plates/${pl}-full.webp" data-alt="${esc(t)}, ${yr} · schematic plan"><img src="assets/img/plates/${pl}-full.webp" alt="" width="1600" height="1100" loading="lazy"><span>Open the battle plan</span></button>` : ''}</div></li>`;
     });
     html += '</ol></section>';
   });
