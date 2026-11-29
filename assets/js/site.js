@@ -52,6 +52,13 @@ function bindReveal(root = document) {
   els.forEach(el => { el.style.setProperty('--d', (+el.dataset.rv || 0) + 'ms'); const t = el.matches('.h2') && el.parentElement ? el.parentElement : el; if (!map.has(t)) { map.set(t, []); io.observe(t); } map.get(t).push(el); });
 }
 
+/* ---------- buttons: label rolls to a second copy on hover ---------- */
+$$('.btn > span:not(.roll), .m-cta > span').forEach(sp => {
+  if (sp.children.length || !sp.textContent.trim()) return;
+  const t = sp.textContent; sp.classList.add('roll'); sp.innerHTML = '<i></i><i aria-hidden="true"></i>';
+  sp.children[0].textContent = t; sp.children[1].textContent = t;
+});
+
 /* ---------- buttons: ink-fill grows from the pointer ---------- */
 document.addEventListener('pointerover', e => {
   const b = e.target.closest && e.target.closest('.btn'); if (!b) return;

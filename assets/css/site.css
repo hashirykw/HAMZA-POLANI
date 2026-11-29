@@ -1281,3 +1281,72 @@ p{margin:0}
 .dt-own{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--fg-2)}
 .dt-own svg{width:14px;height:14px}
 #ptDash .hero-cta{margin-top:26px}
+
+/* =====================================================================
+   v4 · buttons: polished chocolate pill — sheen, inner rim, rolling label,
+   arrow disc that slides; glass ghost; never clips its label
+   ===================================================================== */
+.btn{--h:56px;--bb:var(--brown);--bb2:oklch(46% .075 46);--bf:var(--white);--bx:var(--copper-ink);--disc:var(--white);--discf:var(--brown);
+  height:var(--h);max-width:100%;min-width:0;gap:16px;padding:0 7px 0 28px;font-size:.76rem;letter-spacing:.15em;
+  background:linear-gradient(180deg,var(--bb2),var(--bb) 62%);
+  box-shadow:inset 0 1px 0 oklch(100% 0 0 / .22),inset 0 -1px 0 oklch(0% 0 0 / .18),0 1px 2px oklch(20% .03 45 / .25),0 18px 34px -18px oklch(25% .05 45 / .85)}
+.btn:not(:has(.arr)){padding:0 30px}
+.btn::after{inset:1px;border-radius:inherit;box-shadow:none;background:linear-gradient(180deg,oklch(100% 0 0 / .14),transparent 48%);opacity:.9}
+.btn .arr{width:42px;height:42px;padding:13px;background:var(--disc);color:var(--discf);box-shadow:0 4px 10px -4px oklch(20% .04 45 / .45),inset 0 -1px 0 oklch(0% 0 0 / .06);transition:transform .7s var(--ease-out),background .4s,color .4s}
+.btn .arr use,.btn .arr path{transition:transform .7s var(--ease-out)}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .22),inset 0 -1px 0 oklch(0% 0 0 / .18),0 2px 4px oklch(20% .03 45 / .2),0 28px 46px -20px oklch(25% .05 45 / .9)}
+.btn:hover .arr{transform:translateX(3px) rotate(-45deg)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+/* rolling label (JS splits the text into two stacked copies) */
+.btn .roll{display:inline-flex;flex-direction:column;height:1.25em;overflow:hidden;line-height:1.25}
+.btn .roll i{font-style:normal;display:block;transition:transform .65s var(--ease-out)}
+.btn:hover .roll i{transform:translateY(-100%)}
+/* ghost: frosted glass pill */
+.btn--ghost{--bb:transparent;--bb2:transparent;--bf:var(--fg);--bx:var(--brown);--disc:var(--brown);--discf:var(--white);
+  background:oklch(100% 0 0 / .55);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  box-shadow:inset 0 0 0 1px var(--line-2),inset 0 1px 0 oklch(100% 0 0 / .8),0 14px 28px -22px oklch(25% .04 45 / .6)}
+.btn--ghost::after{display:none}
+.btn--ghost:hover{--bf:var(--white);--disc:var(--white);--discf:var(--brown);box-shadow:inset 0 0 0 1px var(--brown),0 24px 40px -22px oklch(25% .05 45 / .8)}
+.btn--ghost .arr{box-shadow:none}
+[data-theme="ink"] .btn,.copper .btn,.obj-dark .btn,.app .btn{--bb:oklch(93% .01 75);--bb2:oklch(99% .004 85);--bf:var(--ink-0);--bx:var(--latte);--disc:var(--ink-0);--discf:var(--cream-0);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 oklch(0% 0 0 / .12),0 18px 34px -18px #000}
+[data-theme="ink"] .btn::after,.copper .btn::after{background:linear-gradient(180deg,oklch(100% 0 0 / .5),transparent 50%)}
+[data-theme="ink"] .btn--ghost,.copper .btn--ghost,.obj-dark .btn--ghost{--bb:transparent;--bb2:transparent;--bf:var(--fg);--bx:var(--cream-0);--disc:var(--cream-0);--discf:var(--ink-0);background:oklch(100% 0 0 / .06);box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .18),inset 0 1px 0 oklch(100% 0 0 / .08)}
+[data-theme="ink"] .btn--ghost:hover,.copper .btn--ghost:hover{--bf:var(--ink-0);--disc:var(--ink-0);--discf:var(--cream-0)}
+.form-card .btn{--bb:var(--brown);--bb2:oklch(46% .075 46);--bf:var(--white);--bx:var(--copper-ink);--disc:var(--white);--discf:var(--brown)}
+[data-theme="ink"] .form-card .btn{--bb:oklch(93% .01 75);--bb2:oklch(99% .004 85);--bf:var(--ink-0);--bx:var(--latte);--disc:var(--ink-0);--discf:var(--cream-0)}
+.btn--sm{--h:48px;padding:0 5px 0 20px;gap:12px;font-size:.7rem}
+.btn--sm .arr{width:38px;height:38px;padding:12px}
+.btn--sm:not(:has(.arr)){padding:0 22px}
+/* icon first (WhatsApp) */
+.btn--lead{flex-direction:row;padding:0 22px 0 5px}
+.btn--lead .arr{order:-1}
+.btn--lead:hover .arr{transform:scale(1.06)}
+.btn--wide{width:100%;justify-content:space-between}
+/* menu: two full-width pills, stacked on narrow screens */
+.menu-cta{grid-template-columns:1fr 1fr;gap:10px;padding:10px 4px 4px}
+.menu-cta .btn{width:100%;justify-content:space-between;font-size:.7rem}
+.menu-cta .btn--lead{justify-content:flex-start;gap:14px}
+@media (max-width:520px){.menu-cta{grid-template-columns:minmax(0,1fr)}}
+/* the floating mobile call to action */
+@media (max-width:720px){
+  .m-cta{height:56px;left:12px;right:74px;justify-content:space-between;gap:12px;padding:0 6px 0 24px;border-radius:999px;font-family:var(--font-body);font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--white);
+    background:linear-gradient(180deg,oklch(46% .075 46),var(--brown) 62%);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .22),inset 0 -1px 0 oklch(0% 0 0 / .18),0 20px 36px -14px oklch(20% .05 45 / .75)}
+  .m-cta .arr{width:44px;height:44px;padding:14px;border-radius:50%;background:var(--white);color:var(--brown);flex:none}
+  [data-theme="ink"] .m-cta{color:var(--ink-0);background:linear-gradient(180deg,oklch(99% .004 85),oklch(93% .01 75) 62%);box-shadow:inset 0 1px 0 #fff,0 20px 36px -14px #000}
+  [data-theme="ink"] .m-cta .arr{background:var(--ink-0);color:var(--cream-0)}
+}
+/* round icon buttons (era arrows etc.) as glass discs */
+.iconbtn{width:48px;height:48px;border-radius:50%;background:oklch(100% 0 0 / .5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line-2),inset 0 1px 0 oklch(100% 0 0 / .7),0 10px 22px -16px oklch(25% .04 45 / .6);transition:background .35s,color .35s,transform .5s var(--ease-out)}
+.iconbtn:hover{background:var(--brown);color:var(--white);transform:translateY(-2px)}
+[data-theme="ink"] .iconbtn{background:oklch(100% 0 0 / .06);box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .16)}
+[data-theme="ink"] .iconbtn:hover{background:var(--cream-0);color:var(--ink-0)}
+/* topic chips */
+.p2-chips span{padding:8px 15px;font-size:.84rem;background:oklch(100% 0 0 / .55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line);transition:background .35s,color .35s}
+.p2-chips span:hover{background:var(--brown);color:var(--white)}
+[data-theme="ink"] .p2-chips span{background:oklch(100% 0 0 / .05);box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .12)}
+[data-theme="ink"] .p2-chips span:hover{background:var(--cream-0);color:var(--ink-0)}
+@media (prefers-reduced-motion:reduce){.btn .roll i{transition:none}.btn:hover .roll i{transform:none}}
+.m-cta .roll{display:inline-flex;flex-direction:column;height:1.25em;overflow:hidden;line-height:1.25}
+.m-cta .roll i{font-style:normal;display:block;transition:transform .65s var(--ease-out)}
+.m-cta:hover .roll i,.m-cta:active .roll i{transform:translateY(-100%)}
