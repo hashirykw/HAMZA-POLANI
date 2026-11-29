@@ -1,7 +1,7 @@
 # Sir Hamza Ali Polani · Pakistan Studies
 
 Website for Sir Hamza Ali Polani (HMA), O Level 2059 and IGCSE 0448 Pakistan Studies teacher in Karachi and online.
-Live at **https://hamza-polani.nexlyr.solutions**. Designed and built by Nexlyr Solutions.
+Live at **https://hamza-ali.nexlyr.solutions**. Designed and built by Nexlyr Solutions.
 
 ## What's on the page
 
