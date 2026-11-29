@@ -635,6 +635,7 @@ const recent = () => { try { return JSON.parse(ls.get('slChecks') || '[]'); } ca
   gateF.addEventListener('submit', async e => {
     e.preventDefault();
     const v = code.value.trim().toUpperCase().replace(/\s+/g, ''), b = $('button[type="submit"]', gateF), m = $('#ptMsg');
+    if (v === 'HMADEMO' || v === 'HMA-DEMO') { location.href = '/dashboard?demo=' + ($('#ptWho [aria-pressed="true"]') || { dataset: { v: 'student' } }).dataset.v; return; }
     if (v.length < 3) { m.classList.remove('info'); m.textContent = 'Enter the class code Sir Hamza gave you.'; code.setAttribute('aria-invalid', 'true'); code.focus(); return; }
     b.dataset.state = 'loading';
     const r = await verify(v); delete b.dataset.state;

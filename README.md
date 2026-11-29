@@ -39,3 +39,10 @@ The checker marks 4-mark questions point by point and 7/14-mark and source quest
 1. Sample marked answer, key dates, flashcards, timeline and quiz facts were written for this site; Sir Hamza may want to read them once.
 2. Fees aren't listed (shared on WhatsApp, as before).
 3. Share image: `og.jpg`. App icons: `icon-*.png`, `favicon.ico`.
+
+## Demo portal (`/dashboard`)
+A working student + parent portal on sample data kept in the visitor's browser (labelled "Demo data"), modelled on the EVO Institute portal.
+- Open from `/portal` ("Try the demo portal"), with `/dashboard?demo=student` or `?demo=parent`, or sign in with the code `HMA-DEMO`.
+- Student: overview, live lecture + recordings, AI checks, results, timetable, watermarked notes, rank, fees (slip upload), notices, profile.
+- Parent: overview with child switcher, results, attendance, fees, notices, message Sir Hamza.
+- Code: `assets/js/app.js` (data shapes in `seed()`; a real backend replaces `HMADB`), styles in `assets/css/app.css`.
