@@ -1243,3 +1243,30 @@ p{margin:0}
 .js .bt[data-rv] .bt-art{scale:1.12;transition:transform 1.4s var(--ease-out),scale 1.6s var(--ease-out) var(--d,0ms)}
 .js .bt[data-rv].in .bt-art{scale:1}
 @media (prefers-reduced-motion:reduce){.js .bt[data-rv]{clip-path:none;translate:none}.js .bt[data-rv] .bt-art{scale:1}}
+
+/* ---------- scrollbar in the house colours ---------- */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--page)}
+::-webkit-scrollbar-thumb{background:var(--brown);border-radius:999px;border:3px solid var(--page);min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:var(--copper-ink)}
+::-webkit-scrollbar-corner{background:var(--page)}
+[data-theme="ink"] ::-webkit-scrollbar-thumb{background:var(--latte)}
+[data-theme="ink"] ::-webkit-scrollbar-thumb:hover{background:var(--cream-0)}
+.chat-b::-webkit-scrollbar,.menu ::-webkit-scrollbar,.lbx ::-webkit-scrollbar{width:8px}
+.chat-b::-webkit-scrollbar-thumb{border-width:2px}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--brown) var(--page);scrollbar-width:thin}[data-theme="ink"]{scrollbar-color:var(--latte) var(--page)}}
+::selection{background:var(--brown);color:var(--white)}
+[data-theme="ink"] ::selection{background:var(--latte);color:var(--ink-0)}
+
+/* ---------- icon + label alignment: optical centring, tracking balanced ---------- */
+.bt-k,.bt-live,.ls-photo figcaption,.tl-plate span,.hero-k span,.seg button,.top-nav a,.m-cta,.lab-tab,.chips i{display:inline-flex;align-items:center;line-height:1}
+.bt-k svg,.btn .arr,.way svg,.lab-tab svg,.xc-k svg{display:block;flex:none}
+.bt-k{height:36px;padding:0 calc(15px - .16em) 0 11px;gap:9px}
+.bt-k svg{width:16px;height:16px;margin-top:-1px}
+.bt-live{height:30px;padding:0 13px 0 11px}
+.hero-k span{height:34px;padding:0 calc(16px - .14em) 0 16px}
+.btn{padding-right:calc(10px - .16em)}
+.btn:not(:has(.arr)){padding:0 calc(30px - .16em) 0 30px}
+.top-nav a{height:38px;padding:0 calc(15px - .13em) 0 15px}
+.way{align-items:center}
+.btn--sm:not(:has(.arr)){padding:0 calc(22px - .16em) 0 22px}.btn--sm{padding-right:6px}.btn--sm:not(:has(.arr)){padding:0 calc(22px - .16em) 0 22px}
