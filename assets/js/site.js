@@ -704,5 +704,10 @@ const recent = () => { try { return JSON.parse(ls.get('slChecks') || '[]'); } ca
 })();
 
 /* ---------- service worker ---------- */
-if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // when a new deploy's worker takes over, reload once so styles and scripts match the page
+  const had = !!navigator.serviceWorker.controller; let done = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload(); } });
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
 })();
